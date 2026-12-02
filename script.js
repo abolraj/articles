@@ -5,7 +5,7 @@
    window.marked / window.katex before this module runs.
    ========================================================= */
 const marked = window.marked;
-const katex  = window.katex;
+const katex = window.katex;
 if (!marked || !katex) {
   console.error('Vendor scripts failed to load — check <script> tags in index.html');
 }
@@ -453,9 +453,15 @@ async function renderArticle(slug, requestedLang) {
     const res = await fetch(path);
     if (!res.ok) throw new Error(`${path} → HTTP ${res.status}`);
 
-    const mdRaw = (await res.text())
-      .replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, '')
-      .replace(/^\s*#\s+[^\n]*(?:\n+|$)/, '');
+    let mdRaw = (await res.text())
+      .replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, '');
+
+    // Strip a leading "# Heading" only if it's the same text as the frontmatter title.
+    // Otherwise leave it alone — the author may want a real H1 in the body.
+    mdRaw = mdRaw.replace(/^\s*#\s+([^\n]*)(?:\n+|$)/, (match, h1Text) => {
+      const norm = s => s.replace(/\s+/g, ' ').trim().toLowerCase();
+      return norm(h1Text) === norm(meta.title || '') ? '' : match;
+    });
 
     const words = mdRaw.trim().split(/\s+/).filter(Boolean).length;
     const mins = Math.max(1, Math.round(words / 220));
