@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/webfonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/webfonts/Vazirmatn-Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/webfonts/Vazirmatn-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/webfonts/Vazirmatn-SemiBold.ttf") format("truetype");
+  font-weight: 650; /* app uses 650 for headings */
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/webfonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
