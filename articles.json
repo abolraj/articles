@@ -1,5 +1,35 @@
 [
   {
+    "slug": "james-stewart-lim",
+    "dir": "james-stewart-lim",
+    "date": "2026-12-02",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "The Complete Limits Reference for Calculus I — Stewart Chapter 2",
+        "excerpt": "Limits Stewart Calculus",
+        "dir": "ltr",
+        "date": "2026-12-02",
+        "hero": "james-stewart-lim/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "مرجع کامل حد — حساب دیفرانسیل و انتگرال ۱، فصل ۲ استوارت",
+        "excerpt": "حد استوارت حسابان",
+        "dir": "rtl",
+        "date": "2026-12-02",
+        "hero": "james-stewart-lim/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "fum-math-1-2-complex",
     "dir": "fum-math-1-2-complex",
     "date": "2026-11-26",
@@ -10,7 +40,7 @@
     "meta": {
       "fa": {
         "title": "ادامه‌ی اعداد مختلط؛ نمایش دکارتی، قطبی، مزدوج و قانون دموآور",
-        "excerpt": "سه نمایش عدد مختلط (دکارتی، استاندارد، قطبی)، مزدوج و خواص آن، ضرب و تقسیم در شکل قطبی، قانون دموآور و ریشه‌گیری، همراه با نمودارهای تصویری و ۱۰ مسئله‌ی چالشی",
+        "excerpt": "سه نمایش عدد مختلط (دکارتی، استاندارد، قطبی)، مزدوج و خواص آن، ضرب و تقسیم در شکل قطبی، قانون دموآور، همراه با نمودارهای تصویری و ۱۰ مسئله‌ی چالشی",
         "dir": "rtl",
         "date": "2026-11-26",
         "hero": "fum-math-1-2-complex/hero.webp",
