@@ -1,5 +1,35 @@
 [
   {
+    "slug": "fundamental-programming-bases-bytes",
+    "dir": "fundamental-programming-bases-bytes",
+    "date": "2026-12-02",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "The Complete Guide to Number Systems, Integer & Floating-Point Representation, and Bit-Level Arithmetic",
+        "excerpt": "Number Systems, Binary Arithmetic, Two's Complement, Floating Point",
+        "dir": "ltr",
+        "date": "2026-12-02",
+        "hero": "fundamental-programming-bases-bytes/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "راهنمای کامل سیستم‌های اعدادی، نمایش اعداد صحیح و اعشاری، و حساب بیتی",
+        "excerpt": "سیستم‌های اعدادی، حساب دودویی، متمم دو، اعداد اعشاری",
+        "dir": "rtl",
+        "date": "2026-11-21",
+        "hero": "fundamental-programming-bases-bytes/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "james-stewart-lim",
     "dir": "james-stewart-lim",
     "date": "2026-12-02",
