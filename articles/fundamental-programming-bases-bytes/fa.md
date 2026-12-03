@@ -653,105 +653,686 @@ for i = n-1 downto 0:
 
 ### 7.1 چرا ممیز شناور؟
 
-اعداد صحیح نمی‌توانند <code dir="ltr">3.14</code> یا <code dir="ltr">0.001</code> را نمایش دهند. قالب‌های ممیز ثابت (مثلاً همیشه 4 بیت کسری) برای مقادیر بسیار بزرگ یا بسیار کوچک بازه را هدر می‌دهند. **ممیز شناور** این مشکل را با ذخیره عدد به‌صورت **نماد علمی در مبنای 2** حل می‌کند:
+اعداد صحیح نمی‌توانند مقادیری مانند `3.14` یا `0.001` را نمایش دهند. قالب‌های ممیز ثابت نیز برای مقادیر بسیار بزرگ یا بسیار کوچک بازه را هدر می‌دهند. **ممیز شناور** عدد را به‌صورت **نماد علمی در مبنای 2** ذخیره می‌کند:
 
-<div dir="ltr" align="left">
+\[
+\text{value}=(-1)^S \times 1.M \times 2^E
+\]
 
-$$
-\text{value} = (-1)^{s} \times 1.m \times 2^{E}
-$$
+در این نمایش:
 
-</div>
+- `S` بیت علامت است.
+- `M` بخش کسری مانتیس است.
+- `E` نمای واقعی است که در فرمت ذخیره‌سازی با یک **بایاس** ذخیره می‌شود تا بتواند منفی هم باشد.
 
-- <code dir="ltr">s</code> — بیت علامت
-- <code dir="ltr">m</code> — مانتیس (بیت‌های کسری پس از 1 ضمنی)
-- <code dir="ltr">E</code> — نما، که با یک **بایاس** ذخیره می‌شود تا بدون بیت علامت جداگانه بتواند منفی باشد
+> **نکته — بخش کسری در هر مبنایی وجود دارد**
+>
+> همان‌طور که در مبنای 10 بخش اعشاری داریم (مثل `12.34`)، در **هر مبنای دیگری** هم می‌توان بعد از ممیز رقم نوشت. فقط وزن موقعیت‌ها به توان‌های منفی همان مبنا تغییر می‌کند:
+>
+> \[
+> (a_{n-1}\dots a_0\,.\,a_{-1}a_{-2}\dots)_b
+> = \sum a_i b^i
+> \]
+>
+> یعنی ارقام بعد از ممیز وزن‌های \(b^{-1}, b^{-2}, b^{-3}, \dots\) دارند. مثلاً در مبنای 2:
+>
+> \[
+> (100.011)_2
+> = 1\cdot2^2 + 0\cdot2^1 + 0\cdot2^0
+> + 0\cdot2^{-1} + 1\cdot2^{-2} + 1\cdot2^{-3}
+> \]
+>
+> \[
+> = 4 + \frac14 + \frac18
+> = 4 + \frac38
+> = \frac{35}{8}
+> = \boxed{4.375}
+> \]
+>
+> ⚠️ اگر بخواهیم مثالمان دقیقاً \(4.5\) باشد، عدد درست \((100.1)_2\) است:
+>
+> \[
+> (100.1)_2 = 4 + \frac12 = \boxed{4.5}
+> \]
+>
+> این «نماد کسری موقعیتی» با «قالب ممیز شناور در حافظه» فرق دارد؛ ممیز شناور فقط روشی برای **ذخیره‌سازی** همین عدد کسری دودویی در بیت‌هاست.
 
-### 7.2 سه فیلد
+---
 
-| فیلد | هدف |
-|---|---|
-| **علامت** (1 بیت) | 0 یعنی مثبت، 1 یعنی منفی |
-| **نما** (e بیت) | ذخیره <code dir="ltr">E + bias</code>؛ بایاس = <code dir="ltr">2^(e−1) − 1</code> |
-| **مانتیس / کسر** (m بیت) | ذخیره بخش کسری؛ <code dir="ltr">1</code> ابتدایی در اعداد نرمال ضمنی است |
+### 7.2 قالب 32 بیتی IEEE-754 Single Precision
 
-> ℹ️ برخلاف متمم دو، علامت در ممیز شناور به‌صورت **علامت-قدر مطلق** نگهداری می‌شود: بیت علامت مستقل از بقیه بیت‌هاست. نتیجه این است که ممیز شناور هم <code dir="ltr">+0</code> و هم <code dir="ltr">−0</code> دارد.
+برای کار واقعی با `float` 32 بیتی، از استاندارد **IEEE-754 Single Precision** استفاده می‌کنیم:
 
-### 7.3 یک قالب 8 بیتی آموزشی
+<svg style="direction:ltr;max-width:100%;height:auto" width="100%" height="400" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IEEE-754 single precision 32-bit layout with bit indices, 1.5 example bits, and colored field info">
+<style>
+.s-part{color:#e74c3c}
+.e-part{color:#3498db}
+.m-part{color:#2ecc71}
+</style>
+<g fill="currentColor" font-family="monospace, sans-serif">
+<text x="40" y="30" font-size="18" fill="currentColor">IEEE-754 Single Precision — 32 bits — Example: 1.5</text>
+<g class="s-part">
+<rect x="40" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="54" y="58" text-anchor="middle" font-size="10" fill="currentColor">31</text>
+<text x="54" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="54" y="150" text-anchor="middle" font-size="16" fill="currentColor">S</text>
+<text x="54" y="172" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.75">1 bit</text>
+<text x="40" y="210" font-size="14" fill="currentColor">S = 0 → positive</text>
+</g>
+<g class="e-part">
+<rect x="68" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="96" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="124" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="152" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="180" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="208" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="236" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="264" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="82" y="58" text-anchor="middle" font-size="10" fill="currentColor">30</text>
+<text x="110" y="58" text-anchor="middle" font-size="10" fill="currentColor">29</text>
+<text x="138" y="58" text-anchor="middle" font-size="10" fill="currentColor">28</text>
+<text x="166" y="58" text-anchor="middle" font-size="10" fill="currentColor">27</text>
+<text x="194" y="58" text-anchor="middle" font-size="10" fill="currentColor">26</text>
+<text x="222" y="58" text-anchor="middle" font-size="10" fill="currentColor">25</text>
+<text x="250" y="58" text-anchor="middle" font-size="10" fill="currentColor">24</text>
+<text x="278" y="58" text-anchor="middle" font-size="10" fill="currentColor">23</text>
+<text x="82" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="110" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="138" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="166" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="194" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="222" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="250" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="278" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="180" y="150" text-anchor="middle" font-size="16" fill="currentColor">e</text>
+<text x="180" y="172" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.75">8 bits</text>
+<text x="40" y="240" font-size="14" fill="currentColor">e = 01111111₂ = 127 → E = e − 127 = 0</text>
+</g>
+<g class="m-part">
+<rect x="292" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="320" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="348" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="376" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="404" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="432" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="460" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="488" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="516" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="544" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="572" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="600" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="628" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="656" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="684" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="712" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="740" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="768" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="796" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="824" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="852" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="880" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="908" y="70" width="28" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="306" y="58" text-anchor="middle" font-size="10" fill="currentColor">22</text>
+<text x="334" y="58" text-anchor="middle" font-size="10" fill="currentColor">21</text>
+<text x="362" y="58" text-anchor="middle" font-size="10" fill="currentColor">20</text>
+<text x="390" y="58" text-anchor="middle" font-size="10" fill="currentColor">19</text>
+<text x="418" y="58" text-anchor="middle" font-size="10" fill="currentColor">18</text>
+<text x="446" y="58" text-anchor="middle" font-size="10" fill="currentColor">17</text>
+<text x="474" y="58" text-anchor="middle" font-size="10" fill="currentColor">16</text>
+<text x="502" y="58" text-anchor="middle" font-size="10" fill="currentColor">15</text>
+<text x="530" y="58" text-anchor="middle" font-size="10" fill="currentColor">14</text>
+<text x="558" y="58" text-anchor="middle" font-size="10" fill="currentColor">13</text>
+<text x="586" y="58" text-anchor="middle" font-size="10" fill="currentColor">12</text>
+<text x="614" y="58" text-anchor="middle" font-size="10" fill="currentColor">11</text>
+<text x="642" y="58" text-anchor="middle" font-size="10" fill="currentColor">10</text>
+<text x="670" y="58" text-anchor="middle" font-size="10" fill="currentColor">9</text>
+<text x="698" y="58" text-anchor="middle" font-size="10" fill="currentColor">8</text>
+<text x="726" y="58" text-anchor="middle" font-size="10" fill="currentColor">7</text>
+<text x="754" y="58" text-anchor="middle" font-size="10" fill="currentColor">6</text>
+<text x="782" y="58" text-anchor="middle" font-size="10" fill="currentColor">5</text>
+<text x="810" y="58" text-anchor="middle" font-size="10" fill="currentColor">4</text>
+<text x="838" y="58" text-anchor="middle" font-size="10" fill="currentColor">3</text>
+<text x="866" y="58" text-anchor="middle" font-size="10" fill="currentColor">2</text>
+<text x="894" y="58" text-anchor="middle" font-size="10" fill="currentColor">1</text>
+<text x="922" y="58" text-anchor="middle" font-size="10" fill="currentColor">0</text>
+<text x="306" y="104" text-anchor="middle" font-size="14" fill="currentColor">1</text>
+<text x="334" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="362" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="390" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="418" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="446" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="474" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="502" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="530" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="558" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="586" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="614" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="642" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="670" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="698" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="726" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="754" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="782" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="810" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="838" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="866" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="894" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="922" y="104" text-anchor="middle" font-size="14" fill="currentColor">0</text>
+<text x="614" y="150" text-anchor="middle" font-size="16" fill="currentColor">M</text>
+<text x="614" y="172" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.75">23 bits</text>
+<text x="40" y="270" font-size="14" fill="currentColor">M = 10000000000000000000000₂ → 1.M = 1.1₂</text>
+</g>
+<text x="40" y="310" font-size="15" fill="currentColor">1.5₁₀ = 1.1₂ × 2⁰ = 0 01111111 10000000000000000000000₂</text>
+<text x="40" y="340" font-size="15" fill="currentColor">32-bit hex: 0x3FC00000</text>
+<text x="40" y="370" font-size="14" fill="currentColor">Decode: S=0 (+), e=127 → E=0, significand=1.1₂ → value=+1.1₂×2⁰=1.5</text>
+</g>
+</svg>
 
-برای آموزش، یک چیدمان ساده‌شده با همان قواعد IEEE استفاده می‌کنیم:
+برای اعداد **نرمال**:
 
-<pre dir="ltr" align="left"><code>┌───┬───────┬─────────┐
-│ S │ E E E │ M M M M │
-└───┴───────┴─────────┘
-  1      3        4      (bits)</code></pre>
+\[
+\text{value}=(-1)^S \times 1.M \times 2^{E}
+\]
 
-- **علامت:** 1 بیت
-- **نما:** 3 بیت، **بایاس = 3** ← نمای واقعی <code dir="ltr">E = e − 3</code>
-- **مانتیس:** 4 بیت که <code dir="ltr">1.M</code> را نمایش می‌دهند
+که در آن:
 
-<div dir="ltr" align="left">
+\[
+E=e-127
+\]
 
-$$
-\text{value} = (-1)^s \times 1.M \times 2^{(e-3)}
-$$
+- `S = 0` یعنی مثبت، `S = 1` یعنی منفی.
+- `e` نمای بایاس‌شده است و به‌صورت عدد بدون علامت 8 بیتی ذخیره می‌شود.
+- `M` فقط بیت‌های **بعد از ممیز** را نگه می‌دارد؛ `1.` ضمنی است.
+- `M` باید دقیقاً 23 بیت باشد؛ پس **از سمت راست با صفر پر می‌شود**.
 
-</div>
+حالت‌های خاص:
 
-مثل IEEE، دو الگوی نما رزرو شده‌اند:
-
-| نما (e) | مانتیس (M) | معنا |
+| `e` | `M` | معنا |
 |---|---|---|
-| <code dir="ltr">000</code> | <code dir="ltr">0000</code> | ‏±0 |
-| <code dir="ltr">000</code> | غیر صفر | **زیرنرمال:** <code dir="ltr">(−1)^s × 0.M × 2⁻²</code> |
-| <code dir="ltr">001 … 110</code> | هر مقدار | نرمال: <code dir="ltr">(−1)^s × 1.M × 2^(e−3)</code> |
-| <code dir="ltr">111</code> | <code dir="ltr">0000</code> | ‏±∞ |
-| <code dir="ltr">111</code> | غیر صفر | <code dir="ltr">NaN</code> (نه عدد) |
+| `0` | `0` | `±0` |
+| `0` | غیر صفر | زیرنرمال: \((-1)^S \times 0.M \times 2^{-126}\) |
+| `255` | `0` | `±∞` |
+| `255` | غیر صفر | `NaN` |
 
-بنابراین نمای واقعی اعداد نرمال بین <code dir="ltr">−2</code> و <code dir="ltr">+3</code> است. بزرگ‌ترین عدد نرمال <code dir="ltr">0 110 1111 = 1.1111 × 2³ = 15.5</code> و کوچک‌ترین عدد نرمال مثبت <code dir="ltr">0 001 0000 = 1.0 × 2⁻² = 0.25</code> است. کوچک‌ترین عدد مثبت زیرنرمال <code dir="ltr">0 000 0001 = 2⁻⁶ = 0.015625</code> است.
+---
 
-**مثال‌های کدگذاری:**
+### 7.3 مراحل تبدیل عدد اعشاری به 32 بیت
 
-| عدد | شکل دودویی | s | e (بایاس‌شده) | M | ذخیره 8 بیتی |
-|---|---|---|---|---|---|
-| <code dir="ltr">6.5</code> | <code dir="ltr">110.1 = 1.101 × 2²</code> | 0 | <code dir="ltr">2+3 = 5 = 101</code> | <code dir="ltr">1010</code> | <code dir="ltr">0 101 1010</code> |
-| <code dir="ltr">−0.75</code> | <code dir="ltr">−0.11 = −1.1 × 2⁻¹</code> | 1 | <code dir="ltr">−1+3 = 2 = 010</code> | <code dir="ltr">1000</code> | <code dir="ltr">1 010 1000</code> |
-| <code dir="ltr">1.0</code> | <code dir="ltr">1.0 × 2⁰</code> | 0 | <code dir="ltr">0+3 = 3 = 011</code> | <code dir="ltr">0000</code> | <code dir="ltr">0 011 0000</code> |
-| <code dir="ltr">0</code> | حالت خاص | 0 | <code dir="ltr">000</code> | <code dir="ltr">0000</code> | <code dir="ltr">0 000 0000</code> |
+> **نکته — روش سریع تبدیل عدد اعشاری (با ممیز) از مبنای 10 به مبنای 2**
+>
+> **قاعده طلایی:** عدد را به دو بخش **صحیح** و **کسری** بشکنید و هر کدام را با روش خودش جداگانه تبدیل کنید؛ سپس کنار هم بگذارید.
+>
+> | بخش | روش تبدیل | جهت خواندن |
+> |---|---|---|
+> | **بخش صحیح** | تقسیم‌های متوالی بر 2 | باقی‌مانده‌ها را **از پایین به بالا** |
+> | **بخش کسری** | ضرب‌های متوالی در 2 | بیت‌های صحیح را **از بالا به پایین** |
+>
+> \[
+> (\text{عدد})_{10}
+> = \underbrace{(\text{بخش صحیح})_2}_{\text{تقسیم بر 2}}
+> \;.\;
+> \underbrace{(\text{بخش کسری})_2}_{\text{ضرب در 2}}
+> \]
+>
+> ---
+>
+> ### ⏹ چه زمانی ضرب در 2 را متوقف کنیم؟
+>
+> سه حالت برای توقف وجود دارد — **هر کدام اول رخ داد، همان‌جا متوقف شوید:**
+>
+> | حالت | شرط توقف | توضیح |
+> |---|---|---|
+> | **1. پایان دقیق** ✅ | بخش کسری **صفر** شود | عدد در دودویی دقیقاً قابل نمایش است و کار تمام می‌شود. |
+> | **2. گرد کردن در دقت هدف** | تعداد بیت‌های کسری به **ظرفیت مانتیس** برسد | برای IEEE-754 32 بیتی، پس از رسیدن به 23 بیت مؤثر (به‌همراه بیت‌های *guard*، *round* و *sticky* برای گرد کردن) متوقف می‌شویم. |
+> | **3. کسر متناوب** 🔁 | بخش کسری **هرگز صفر نمی‌شود** | مثل `0.1` که در دودویی تکرار می‌شود؛ بعد از تعداد کافی بیت متوقف و **گرد** می‌کنیم. |
+>
+> > ⚠️ **نکته مهم:** اگر بعد از چند ضرب، بخش کسری دوباره به مقدار اولیه برگشت (یا وارد چرخه شد)، یعنی کسر **متناوب** است و هرگز پایان نمی‌یابد. در این حالت باید در تعداد بیت مورد نیاز (23 بیت برای `float` 32 بیتی) متوقف شوید.
+>
+> ---
+>
+> ### مثال 1: عدد `4.375` — پایان دقیق (حالت 1)
+>
+> **گام 1 — بخش صحیح `4`:**
+>
+> ```text
+> 4 ÷ 2 = 2   remainder 0
+> 2 ÷ 2 = 1   remainder 0
+> 1 ÷ 2 = 0   remainder 1
+> ```
+>
+> \[
+> 4_{10} = 100_2
+> \]
+>
+> **گام 2 — بخش کسری `0.375`:**
+>
+> ```text
+> 0.375 × 2 = 0.75  →  bit 0
+> 0.75  × 2 = 1.5   →  bit 1
+> 0.5   × 2 = 1.0   →  bit 1   ← بخش کسری صفر شد، توقف ✅
+> ```
+>
+> \[
+> 0.375_{10} = 0.011_2
+> \]
+>
+> **گام 3 — چسباندن:**
+>
+> \[
+> \boxed{4.375_{10} = 100.011_2}
+> \]
+>
+> **بررسی:**
+>
+> \[
+> 100.011_2
+> = 4 + \frac14 + \frac18
+> = 4 + \frac38
+> = \frac{35}{8}
+> = 4.375
+> \]
+>
+> ✅ درست است.
+>
+> **ادامه در قالب 32 بیتی (اختیاری):**
+>
+> \[
+> 4.375 = 100.011_2 = 1.00011_2 \times 2^2
+> \]
+>
+> - `S = 0`
+> - `E = 2`
+> - `e = 2 + 127 = 129 = 10000001₂`
+> - `M = 00011` و بعد 18 صفر
+>
+> \[
+> \boxed{4.375_{10} = \texttt{0x408C0000}}
+> \]
+>
+> ---
+>
+> ### مثال 2: عدد `0.1` — کسر متناوب (حالت 3)
+>
+> ```text
+> 0.1 × 2 = 0.2  →  bit 0
+> 0.2 × 2 = 0.4  →  bit 0
+> 0.4 × 2 = 0.8  →  bit 0
+> 0.8 × 2 = 1.6  →  bit 1
+> 0.6 × 2 = 1.2  →  bit 1
+> 0.2 × 2 = 0.4  →  bit 0   ← الگوی 0011 تکرار می‌شود 🔁
+> ...
+> ```
+>
+> بخش کسری هرگز صفر نمی‌شود. بنابراین در دودویی:
+>
+> \[
+> 0.1_{10} = 0.0001100110011\dots_2
+> \]
+>
+> و در `float` 32 بیتی پس از 23 بیت گرد می‌شود:
+>
+> \[
+> 0.1_{10} \approx \texttt{0x3DCCCCCD}
+> \]
+>
+> که مقدار واقعی آن حدود `0.100000001490116...` است، نه دقیقاً `0.1`.
+>
+> ---
+>
+> > 💡 **قاعده کلی:** اگر کسر در دودویی **پایان‌پذیر** باشد (مخرج کسر پس از ساده شدن توانی از 2 باشد، مثل `3/8` یا `1/4`)، به صفر می‌رسیم. در غیر این صورت کسر **متناوب** است و باید در ظرفیت مانتیس متوقف و گرد کنیم.
 
-**مثال رمزگشایی:** <code dir="ltr">0 101 1010</code>
+1. علامت `S` را تعیین کنید.
+2. قدر مطلق عدد را به دودویی ببرید.
+3. آن را به شکل نرمال \(1.\text{fraction} \times 2^E\) بنویسید.
+4. نمای بایاس‌شده را حساب کنید:
 
-- <code dir="ltr">s = 0</code> یعنی مثبت
-- <code dir="ltr">e = 101 = 5</code> پس <code dir="ltr">E = 5 − 3 = 2</code>
-- <code dir="ltr">M = 1010</code> پس مانتیس <code dir="ltr">1.1010</code> است
-- مقدار = <code dir="ltr">+1.1010 × 2² = 110.10 = 6.5</code> ✅
+\[
+e=E+127
+\]
 
-### 7.4 استاندارد IEEE 754 (قالب دنیای واقعی)
+و آن را به 8 بیت دودویی بنویسید.
 
-استاندارد صنعتی همین چیدمان را تعمیم می‌دهد:
+5. بیت‌های کسری بعد از ممیز را در `M` قرار دهید و با صفر تا 23 بیت پر کنید.
+6. سه بخش را کنار هم بگذارید:
+
+```text
+S | e (8 bits) | M (23 bits)
+```
+
+---
+
+### 7.4 مثال 1: عدد صحیح `23.0`
+
+\[
+23_{10}=10111_2
+\]
+
+نرمال‌سازی:
+
+\[
+10111_2=1.0111_2 \times 2^4
+\]
+
+پس:
+
+- `S = 0`
+- `E = 4`
+- `e = 4 + 127 = 131 = 10000011₂`
+- `M = 0111` و بعد 19 صفر:
+
+```text
+01110000000000000000000
+```
+
+بنابراین:
+
+```text
+S  e         M
+0  10000011  01110000000000000000000
+```
+
+گروه‌بندی هگزا:
+
+```text
+0100 0001 1011 1000 0000 0000 0000 0000
+  4    1    B    8    0    0    0    0
+```
+
+نتیجه:
+
+\[
+\boxed{23.0_{10}=\texttt{0x41B80000}}
+\]
+
+---
+
+### 7.5 تبدیل معکوس: `0x41B80000` به عدد اعشاری
+
+```text
+0x41B80000 = 0100 0001 1011 1000 0000 0000 0000 0000
+```
+
+تقسیم بیت‌ها:
+
+```text
+S = 0
+e = 10000011₂ = 131
+M = 01110000000000000000000
+```
+
+چون `e` نه صفر است و نه 255، عدد نرمال است:
+
+\[
+E=131-127=4
+\]
+
+مانتیس:
+
+\[
+1.M=1.0111_2
+\]
+
+تبدیل به اعشاری:
+
+\[
+1.0111_2=1+\frac14+\frac18+\frac1{16}=1.4375
+\]
+
+پس:
+
+\[
+1.4375 \times 2^4 = 1.4375 \times 16 = 23.0
+\]
+
+نتیجه:
+
+\[
+\boxed{\texttt{0x41B80000}=+23.0}
+\]
+
+---
+
+### 7.6 مثال 2: عدد ساده اما غیرصحیح `6.5`
+
+این مثال خوب است چون `.5` در دودویی دقیق است و محاسبه را ساده می‌کند.
+
+\[
+6.5_{10}=110.1_2
+\]
+
+نرمال‌سازی:
+
+\[
+110.1_2=1.101_2 \times 2^2
+\]
+
+پس:
+
+- `S = 0`
+- `E = 2`
+- `e = 2 + 127 = 129 = 10000001₂`
+- `M = 101` و بعد 20 صفر:
+
+```text
+10100000000000000000000
+```
+
+بیت‌ها:
+
+```text
+0  10000001  10100000000000000000000
+```
+
+هگزا:
+
+```text
+0100 0000 1101 0000 0000 0000 0000 0000
+  4    0    D    0    0    0    0    0
+```
+
+نتیجه:
+
+\[
+\boxed{6.5_{10}=\texttt{0x40D00000}}
+\]
+
+---
+
+### 7.7 تبدیل معکوس: `0x40D00000` به عدد اعشاری
+
+```text
+0x40D00000 = 0100 0000 1101 0000 0000 0000 0000 0000
+```
+
+تقسیم:
+
+```text
+S = 0
+e = 10000001₂ = 129
+M = 10100000000000000000000
+```
+
+\[
+E=129-127=2
+\]
+
+مانتیس:
+
+\[
+1.M=1.101_2
+\]
+
+تبدیل:
+
+\[
+1.101_2=1+\frac12+\frac18=1.625
+\]
+
+پس:
+
+\[
+1.625 \times 2^2=1.625 \times 4=6.5
+\]
+
+نتیجه:
+
+\[
+\boxed{\texttt{0x40D00000}=+6.5}
+\]
+
+---
+
+### 7.8 جدول خلاصه مثال‌ها
+
+| عدد | علامت | `E` | `e` بایاس‌شده | `M` (23 بیت) | هگزا 32 بیتی |
+|---|---:|---:|---|---|---|
+| `23.0` | `0` | `4` | `131 = 10000011` | `01110000000000000000000` | `0x41B80000` |
+| `6.5` | `0` | `2` | `129 = 10000001` | `10100000000000000000000` | `0x40D00000` |
+
+---
+
+### 7.9 استاندارد IEEE 754 در دنیای واقعی
 
 | قالب | مجموع بیت | علامت | نما | مانتیس | بایاس |
-|---|---|---|---|---|---|
-| **دقت تک** (<code dir="ltr">float</code>) | 32 | 1 | 8 | 23 | 127 |
-| **دقت دوگانه** (<code dir="ltr">double</code>) | 64 | 1 | 11 | 52 | 1023 |
+|---|---:|---:|---:|---:|---:|
+| دقت تک (`float`) | 32 | 1 | 8 | 23 | 127 |
+| دقت دوگانه (`double`) | 64 | 1 | 11 | 52 | 1023 |
 
 برای دقت تک:
 
-<div dir="ltr" align="left">
+\[
+\text{value}=(-1)^S \times 1.M \times 2^{(e-127)}
+\]
 
-$$
-\text{value} = (-1)^s \times 1.M \times 2^{(e-127)}
-$$
+---
 
-</div>
+### 7.10 نکته مهم درباره دقت
 
-مقادیر ویژه فیلد نما:
+مقاله درست اشاره می‌کند که برخی اعداد اعشاری مانند `0.1` در دودویی **دقیق نیستند**. برای مثال `0.1` در IEEE-754 32 بیتی تقریباً به این صورت ذخیره می‌شود:
 
-| فیلد نما | معنا |
+\[
+\texttt{0x3DCCCCCD}
+\]
+
+که مقدار واقعی آن حدود `0.100000001490116...` است، نه دقیقاً `0.1`. به همین دلیل مقایسه اعداد اعشاری معمولاً باید با یک آستانه تحمل انجام شود.
+
+## 7.11 📌 نکته — تفسیر حالت‌های ویژه در IEEE-754 (دقت تک 32 بیتی)
+
+برای تفسیر یک عدد 32 بیتی ذخیره‌شده، سه فیلد آن را جدا می‌کنیم:
+
+- `S` — بیت علامت (1 بیت)
+- `e` — نمای بایاس‌شده (8 بیت)
+- `m` — مانتیس / بخش کسری (23 بیت)
+
+بسته به مقدار `e` و `m`، عدد به یکی از حالت‌های زیر تفسیر می‌شود:
+
+| شرط | نوع عدد | فرمول مقدار |
+|---|---|---|
+| `0 < e < 255` | عدد **نرمال** | \((-1)^S \times 1.m \times 2^{\,e-127}\) |
+| `e = 0` و `m ≠ 0` | عدد **غیرنرمال** (زیرنرمال) | \((-1)^S \times 0.m \times 2^{-126}\) |
+| `e = 0` و `m = 0` | **صفر** | \(+0\) یا \(-0\) بسته به `S` |
+| `e = 255` و `m ≠ 0` | **NaN** (نه عدد) | — |
+| `e = 255` و `m = 0` و `S = 0` | **بی‌نهایت مثبت** | \(+\infty\) |
+| `e = 255` و `m = 0` و `S = 1` | **بی‌نهایت منفی** | \(-\infty\) |
+
+---
+
+### 🔹 1. اعداد نرمال (`0 < e < 255`)
+
+رایج‌ترین حالت. یک `1` ضمنی قبل از ممیز قرار دارد:
+
+\[
+\text{value} = (-1)^S \times 1.m \times 2^{\,e-127}
+\]
+
+- `e` بین 1 و 254 است.
+- نمای واقعی \(E = e - 127\).
+- مثلاً `1.5` در این حالت قرار می‌گیرد: `e = 127`، `m = 1000...`، مقدار \(= 1.1_2 \times 2^0 = 1.5\).
+
+---
+
+### 🔹 2. اعداد غیرنرمال یا زیرنرمال (`e = 0` و `m ≠ 0`)
+
+وقتی `e = 0` باشد اما `m` صفر نباشد، عدد **غیرنرمال** (unnormalized / subnormal) است:
+
+\[
+\text{value} = (-1)^S \times 0.m \times 2^{-126}
+\]
+
+**دو تفاوت مهم با اعداد نرمال:**
+
+1. **`1` ضمنی وجود ندارد** — به‌جای `1.m` از `0.m` استفاده می‌شود.
+2. **نما ثابت `−126` است** (نه `e − 127`).
+
+**دلیل:** با کوچک‌ترین توان ممکن یعنی `−126` می‌توان کوچک‌ترین مانتیس ممکن (بدون اضافه‌شدن `1`) را برای نمایش اعداد بسیار کوچک داشت. این حالت **زیرریز تدریجی** (gradual underflow) را ممکن می‌کند و از پرش ناگهانی به صفر جلوگیری می‌کند.
+
+> 💡 کوچک‌ترین عدد مثبت زیرنرمال: `0 000 00000000000000000000001` \(= 2^{-149}\).
+> بزرگ‌ترین عدد زیرنرمال: `0 000 11111111111111111111111` \(\approx 1.18 \times 10^{-38}\).
+
+---
+
+### 🔹 3. صفر (`e = 0` و `m = 0`)
+
+\[
+\text{value} = (-1)^S \times 0 = \pm 0
+\]
+
+- اگر `S = 0` باشد: **`+0`**
+- اگر `S = 1` باشد: **`−0`**
+
+> ℹ️ برخلاف متمم دو، IEEE-754 **دو صفر** دارد. در مقایسه‌ها `+0 = −0` در نظر گرفته می‌شوند، اما در عملیاتی مثل `1 / (+0) = +∞` و `1 / (−0) = −∞` رفتار متفاوت دارند.
+
+---
+
+### 🔹 4. بی‌نهایت (`e = 255` و `m = 0`)
+
+وقتی `e = 255` (تمام بیت‌های نما `1`) و `m = 0` باشد:
+
+| `S` | مقدار |
 |---|---|
-| تماماً صفر | صفر (اگر <code dir="ltr">M = 0</code>) یا **زیرنرمال** (اگر <code dir="ltr">M ≠ 0</code>؛ بدون 1 ضمنی و با نمای <code dir="ltr">1 − bias</code>) |
-| تماماً یک | بی‌نهایت (اگر <code dir="ltr">M = 0</code>) یا **NaN** (اگر <code dir="ltr">M ≠ 0</code>) |
-| در غیر این صورت | عدد نرمال |
+| `0` | \(+\infty\) |
+| `1` | \(-\infty\) |
+
+بی‌نهایت نتیجه **سرریز** در محاسبات است (مثلاً `15.5 + 15.5` در قالب 8 بیتی آموزشی، یا `3.4e38 × 10` در `float` 32 بیتی). برخلاف اعداد صحیح، علامت نتیجه حفظ می‌شود.
+
+> ⚠️ عملیات روی بی‌نهایت قواعد خاص خود را دارد: `∞ + ∞ = ∞`، `∞ × 0 = NaN`، `∞ − ∞ = NaN` و غیره.
+
+---
+
+### 🔹 5. NaN — «نه عدد» (`e = 255` و `m ≠ 0`)
+
+وقتی `e = 255` و `m` صفر نباشد، نتیجه یک **عدد نیست**:
+
+\[
+\text{NaN} = \text{Not a Number}
+\]
+
+NaN نتیجه عملیات **تعریف‌نشده** یا **نامعتبر** است، مانند:
+
+- \(0 \div 0\)
+- \(\infty - \infty\)
+- \(\infty \times 0\)
+- \(\sqrt{-1}\)
+
+> 💡 NaN با **هیچ چیزی** برابر نیست — حتی با خودش: `NaN == NaN` مقدار `false` دارد. برای بررسی NaN از توابعی مثل `isnan()` استفاده کنید.
+
+---
+
+### 🧭 جمع‌بندی در یک نگاه
+
+| `e` | `m` | `S` | تفسیر |
+|---|---|---|---|
+| `0 < e < 255` | هر مقدار | هر مقدار | عدد نرمال |
+| `0` | `≠ 0` | هر مقدار | عدد غیرنرمال (زیرنرمال) |
+| `0` | `0` | `0` | `+0` |
+| `0` | `0` | `1` | `−0` |
+| `255` | `0` | `0` | \(+\infty\) |
+| `255` | `0` | `1` | \(-\infty\) |
+| `255` | `≠ 0` | هر مقدار | `NaN` |
+
+> ✅ **قاعده کلی:** مقدار `e` تعیین می‌کند که عدد «نرمال»، «زیرنرمال»، «صفر»، «بی‌نهایت» یا «NaN» باشد؛ و `S` فقط علامت را تعیین می‌کند.
+
+**جمع‌بندی این بخش:** در ممیز شناور 32 بیتی همیشه از **1 بیت علامت + 8 بیت نما با بایاس 127 + 23 بیت مانتیس** استفاده کنید. برای اعداد نرمال، `1.` قبل از مانتیس ضمنی است و `M` از سمت راست با صفر پر می‌شود.
 
 ---
 
