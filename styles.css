@@ -699,6 +699,15 @@ a {
   direction: ltr;
   unicode-bidi: isolate;
   white-space: nowrap;
+  /* width: max-content !important; */
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: inline-block;
+  height: 1.3rem;
+  line-height: 1.2rem;
+  position: relative;
+  top:5px;
 }
 
 .prose pre {
@@ -802,6 +811,10 @@ a {
 @media (hover: none) {
   .copy {
     opacity: 1;
+  }
+  .prose pre {
+    /* scroll-padding-right: 20px; */
+    padding-top: 2.2rem;
   }
 }
 
