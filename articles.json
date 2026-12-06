@@ -1,8 +1,8 @@
 [
   {
-    "slug": "fundamental-programming-bases-bytes",
-    "dir": "fundamental-programming-bases-bytes",
-    "date": "2026-12-02",
+    "slug": "rust",
+    "dir": "rust",
+    "date": "2026-12-06",
     "defaultLang": "en",
     "langs": [
       "en",
@@ -10,20 +10,20 @@
     ],
     "meta": {
       "en": {
-        "title": "The Complete Guide to Number Systems, Integer & Floating-Point Representation, and Bit-Level Arithmetic",
-        "excerpt": "Number Systems, Binary Arithmetic, Two's Complement, Floating Point",
+        "title": "Why Everyone Is Talking About Rust: Pros, Cons, and the Hype Explained",
+        "excerpt": "Rust pros cons",
         "dir": "ltr",
-        "date": "2026-12-02",
-        "hero": "fundamental-programming-bases-bytes/hero.webp",
+        "date": "2026-12-06",
+        "hero": "rust/hero.webp",
         "heroAlt": null,
         "heroCaption": null
       },
       "fa": {
-        "title": "راهنمای کامل سیستم‌های اعدادی، نمایش اعداد صحیح و اعشاری، و حساب بیتی",
-        "excerpt": "سیستم‌های اعدادی، حساب دودویی، متمم دو، اعداد اعشاری",
+        "title": "چرا همه درباره Rust حرف می‌زنند؟ مزایا، معایب و توضیح هیاهو",
+        "excerpt": "Rust مزایا معایب",
         "dir": "rtl",
-        "date": "‌20‌2‌6-‌1‌1-‌2‌1",
-        "hero": "fundamental-programming-bases-bytes/hero.webp",
+        "date": "2026-12-06",
+        "hero": "rust/hero.webp",
         "heroAlt": null,
         "heroCaption": null
       }
@@ -114,6 +114,36 @@
         "dir": "rtl",
         "date": "2026-11-24",
         "hero": "fum-math-1/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "fundamental-programming-bases-bytes",
+    "dir": "fundamental-programming-bases-bytes",
+    "date": "2026-11-21",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "Complete Guide to Number Systems, Integer and Floating-Point Representation, and Bit-Level Arithmetic",
+        "excerpt": "Number systems, binary arithmetic, two's complement, overflow and carry-out, floating-point numbers",
+        "dir": "ltr",
+        "date": "2026-11-21",
+        "hero": "fundamental-programming-bases-bytes/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "راهنمای کامل سیستم‌های اعدادی، نمایش اعداد صحیح و اعشاری، و حساب بیتی",
+        "excerpt": "سیستم‌های اعدادی، حساب دودویی، متمم دو، سرریز و رقم نقلی خروجی، اعداد ممیز شناور",
+        "dir": "rtl",
+        "date": "2026-11-21",
+        "hero": "fundamental-programming-bases-bytes/hero.webp",
         "heroAlt": null,
         "heroCaption": null
       }
