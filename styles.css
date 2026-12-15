@@ -21,8 +21,7 @@
 
   --radius: 14px;
   --maxw: 44rem;
-  --sans: "Vazirmatn";
-  /* --sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+  --sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --serif: "Vazirmatn", ui-serif, Georgia, Cambria, "Noto Naskh Arabic", "Times New Roman", Times, serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -689,25 +688,73 @@ a {
   margin: 2.75em 0;
 }
 
-.prose :not(pre)>code {
+/* =========================================================
+  CODE — inline
+  ========================================================= */
+.prose :not(pre) > code {
   font-family: var(--mono);
   font-size: 0.86em;
   background: var(--code-bg);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 0.12em 0.36em;
+  padding: 0.1em 0.35em;
   direction: ltr;
-  unicode-bidi: isolate;
-  white-space: nowrap;
-  /* width: max-content !important; */
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  display: inline-block;
-  height: 1.3rem;
-  line-height: 1.2rem;
-  position: relative;
-  top:5px;
+  unicode-bidi: isolate;          /* keeps LTR code intact inside RTL text */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;        /* long identifiers wrap instead of scrolling */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =========================================================
+  CODE — blocks
+  ========================================================= */
+.code-wrap {
+  margin: 1.5em 0;
+  direction: ltr !important;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  min-height: 2.2rem;
+}
+
+.code-lang {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  color: var(--muted);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.copy {
+  margin-inline-start: auto;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.copy:hover {
+  color: var(--fg);
+  border-color: var(--muted);
 }
 
 .prose pre {
@@ -717,6 +764,7 @@ a {
   margin: 1.5em 0;
   padding: 1rem 1.1rem;
   background: var(--code-bg);
+  color: var(--fg);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow-x: auto;
@@ -724,15 +772,61 @@ a {
   tab-size: 2;
   direction: ltr;
   text-align: left;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.code-wrap pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .prose pre code {
-  font-family: inherit;
-  font-size: inherit;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+  color: inherit;
   background: none;
   border: 0;
   padding: 0;
-  color: inherit;
+  white-space: inherit;
+  direction: ltr;
+}
+
+/* highlighted output: one <div> per line */
+.prose pre code > div {
+  min-height: 1.62em;
+}
+
+/* line numbers via CSS counters (never part of copied/selected text) */
+.prose pre code.has-lines {
+  counter-reset: shj-line;
+}
+
+.prose pre code.has-lines > div {
+  counter-increment: shj-line;
+}
+
+.prose pre code.has-lines > div::before {
+  content: counter(shj-line);
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 2.8em;
+  margin-inline-end: 1em;
+  padding-inline-end: 0.8em;
+  text-align: right;
+  color: var(--muted);
+  background: var(--code-bg);
+  border-inline-end: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* ---------- KaTeX math: ALWAYS left-to-right ---------- */
@@ -771,53 +865,119 @@ a {
   font-family: KaTeX_Main, "Vazirmatn", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, serif;
 }
 
-.code-wrap {
-  position: relative;
-  margin: 1.5em 0;
-  direction: ltr !important;
+/* =========================================================
+  SYNTAX TOKENS — One Light / One Dark
+  ========================================================= */
+:root {
+  --shj-cmnt: #8a8c93;
+  --shj-kwd: #a626a4;
+  --shj-str: #3f8a3f;
+  --shj-num: #986801;
+  --shj-bool: #986801;
+  --shj-type: #a36b00;
+  --shj-class: #a36b00;
+  --shj-oper: #0b79a8;
+  --shj-func: #3a6fe0;
+  --shj-section: #3a6fe0;
+  --shj-var: #383a42;
+  --shj-err: #d1473b;
+  --shj-deleted: #d1473b;
+  --shj-insert: #3f8a3f;
 }
 
-.code-wrap pre {
-  margin: 0;
-}
-
-.copy {
-  position: absolute;
-  top: 0.5rem;
-  inset-inline-end: 0.5rem;
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--card);
-  color: var(--muted);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity .15s ease, color .15s ease, border-color .15s ease;
-}
-
-.code-wrap:hover .copy,
-.copy:focus-visible {
-  opacity: 1;
-}
-
-.copy:hover {
-  color: var(--fg);
-  border-color: var(--muted);
-}
-
-@media (hover: none) {
-  .copy {
-    opacity: 1;
-  }
-  .prose pre {
-    /* scroll-padding-right: 20px; */
-    padding-top: 2.2rem;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shj-cmnt: #5c6370;
+    --shj-kwd: #c678dd;
+    --shj-str: #98c379;
+    --shj-num: #d19a66;
+    --shj-bool: #d19a66;
+    --shj-type: #e5c07b;
+    --shj-class: #e5c07b;
+    --shj-oper: #56b6c2;
+    --shj-func: #61afef;
+    --shj-section: #61afef;
+    --shj-var: #abb2bf;
+    --shj-err: #e06c75;
+    --shj-deleted: #e06c75;
+    --shj-insert: #98c379;
   }
 }
 
+:root[data-theme="dark"] {
+  --shj-cmnt: #5c6370;
+  --shj-kwd: #c678dd;
+  --shj-str: #98c379;
+  --shj-num: #d19a66;
+  --shj-bool: #d19a66;
+  --shj-type: #e5c07b;
+  --shj-class: #e5c07b;
+  --shj-oper: #56b6c2;
+  --shj-func: #61afef;
+  --shj-section: #61afef;
+  --shj-var: #abb2bf;
+  --shj-err: #e06c75;
+  --shj-deleted: #e06c75;
+  --shj-insert: #98c379;
+}
+
+.prose pre .shj-syn-cmnt {
+  color: var(--shj-cmnt);
+  font-style: italic;
+}
+
+.prose pre .shj-syn-kwd {
+  color: var(--shj-kwd);
+}
+
+.prose pre .shj-syn-str,
+.prose pre .shj-syn-insert {
+  color: var(--shj-str);
+}
+
+.prose pre .shj-syn-num {
+  color: var(--shj-num);
+}
+
+.prose pre .shj-syn-bool {
+  color: var(--shj-bool);
+}
+
+.prose pre .shj-syn-type {
+  color: var(--shj-type);
+}
+
+.prose pre .shj-syn-class {
+  color: var(--shj-class);
+}
+
+.prose pre .shj-syn-oper {
+  color: var(--shj-oper);
+}
+
+.prose pre .shj-syn-func {
+  color: var(--shj-func);
+}
+
+.prose pre .shj-syn-section {
+  color: var(--shj-section);
+}
+
+.prose pre .shj-syn-var {
+  color: var(--shj-var);
+}
+
+.prose pre .shj-syn-deleted {
+  color: var(--shj-deleted);
+}
+
+.prose pre .shj-syn-err {
+  color: var(--shj-err);
+}
+
+/* =========================================================
+  TABLES, MEDIA, MISC
+  ========================================================= */
 .table-wrap {
   margin: 1.6em 0;
   overflow-x: auto;
@@ -942,5 +1102,14 @@ a {
 
   .hero {
     border: 0;
+  }
+
+  .prose pre {
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+
+  .code-bar .copy {
+    display: none;
   }
 }
