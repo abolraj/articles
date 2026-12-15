@@ -101,7 +101,9 @@ function langName(code) {
    MATH PIPELINE
    ---------------------------------------------------------
    Match order (first alternative wins at a position):
-     1 code (fences of 3+ ` or ~, double/single backtick spans)
+     1 code  (line-anchored fences of 3+ ` or ~ whose closing
+              fence matches the opener; or double/single
+              backtick spans)
      2 escaped dollar  \$
      3 $$ … $$
      4 \[ … \]
@@ -149,24 +151,26 @@ function fixListMarkersSafe(text, atLineStart) {
 }
 
 const MATH_RE = new RegExp([
-  /(`{3,}[\s\S]*?`{3,}|~{3,}[\s\S]*?~{3,}|``[^\n]*?``|`[^`\n]+`)/.source,        // 1 code
-  /(\\\$)/.source,                                                                // 2 escaped $
-  /(\$\$[\s\S]+?\$\$)/.source,                                                    // 3 $$…$$
-  /(\\\[[\s\S]+?\\\])/.source,                                                    // 4 \[…\]
-  /(\\\([\s\S]+?\\\))/.source,                                                    // 5 \(…\)
-  /(\$(?![\s$])(?:\\.|[^$\\\n]|\n(?![ \t]*\n))+?(?<![\s\\])\$(?!\d))/.source      // 6 $…$
-].join('|'), 'g');
+  // 1 code: line-anchored fences (closing fence must match the opener), or inline spans
+  /(^[ \t>]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[ \t>]*\2[`~]*[ \t]*$|(?![\s\S]))|``[^\n]*?``|`[^`\n]+`)/.source,
+  /(\\\$)/.source,                                                                // escaped $
+  /(\$\$[\s\S]+?\$\$)/.source,                                                    // $$…$$
+  /(\\\[[\s\S]+?\\\])/.source,                                                    // \[…\]
+  /(\\\([\s\S]+?\\\))/.source,                                                    // \(…\)
+  /(\$(?![\s$])(?:\\.|[^$\\\n]|\n(?![ \t]*\n))+?(?<![\s\\])\$(?!\d))/.source      // $…$
+].join('|'), 'gm');
 
 function extractMathAndFixDigits(md) {
   const store = [];
-  const re = new RegExp(MATH_RE.source, 'g');
+  const re = new RegExp(MATH_RE.source, 'gm');
 
   let out = '';
   let last = 0;
   let m;
 
   while ((m = re.exec(md)) !== null) {
-    const [whole, code, escDollar, dd, br, par, inl] = m;
+    // group 2 is the fence marker (only used for the backreference)
+    const [whole, code, , escDollar, dd, br, par, inl] = m;
     const before = md.slice(last, m.index);
     const atLineStart = last === 0 || md[last - 1] === '\n';
     out += fixListMarkersSafe(before, atLineStart);
@@ -567,31 +571,181 @@ function absolutize(root, base) {
 }
 
 /* =========================================================
+   SYNTAX HIGHLIGHTING — speed-highlight (CDN, lazy ESM)
+   ---------------------------------------------------------
+   marked emits <pre><code class="language-xxx">. The language
+   is read from marked's class and passed to highlightHTML()
+   (block:false → plain token <span>s), then split into lines. We write
+   it into the existing <code> so the <pre><code> structure
+   stays intact. Line numbers are drawn by CSS counters, so
+   they never end up in selected/copied text. Unknown tags or
+   an unreachable CDN just leave the block plain.
+   ========================================================= */
+const SHJ_CDN = './vendor/speed-highlight/dist/index.js';
+
+const SHJ_ALIAS = {
+  javascript: 'js', mjs: 'js', cjs: 'js', jsx: 'js',
+  typescript: 'ts', tsx: 'ts',
+  python: 'py',
+  sh: 'bash', shell: 'bash', zsh: 'bash', console: 'bash',
+  markdown: 'md',
+  yml: 'yaml',
+  htm: 'html', vue: 'html', svg: 'xml',
+  rust: 'rs',
+  golang: 'go',
+  perl: 'pl',
+  dockerfile: 'docker',
+  makefile: 'make',
+  'c++': 'c', cpp: 'c', cc: 'c', cxx: 'c',
+  scss: 'css', sass: 'css', less: 'css',
+  jsonc: 'json', json5: 'json',
+  text: 'plain', txt: 'plain', plaintext: 'plain',
+};
+
+let shjPromise = null;
+
+function shjLangOf(code) {
+  const m = code.className.match(/(?:^|\s)language-([\w+#.-]+)/);
+  if (!m) return null;
+  const tag = m[1].toLowerCase();
+  return SHJ_ALIAS[tag] || tag;
+}
+
+/* Split an HTML string of (possibly nested) spans into one <div> per line,
+   re-opening any span that is still "open" when a newline is crossed
+   (multi-line comments, template strings, …). */
+function htmlToLines(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+
+  const lines = [];
+  const chain = [];   // original elements currently open
+  let open = [];      // clones of `chain` inside the current line
+  let line;
+
+  const startLine = () => {
+    line = document.createElement('div');
+    lines.push(line);
+    open = [];
+    let parent = line;
+    for (const el of chain) {
+      const c = el.cloneNode(false);
+      parent.appendChild(c);
+      open.push(c);
+      parent = c;
+    }
+  };
+  const target = () => open.length ? open[open.length - 1] : line;
+
+  const walk = node => {
+    for (const n of Array.from(node.childNodes)) {
+      if (n.nodeType === 3) {
+        n.nodeValue.split('\n').forEach((part, i) => {
+          if (i > 0) startLine();
+          if (part) target().appendChild(document.createTextNode(part));
+        });
+      } else if (n.nodeType === 1) {
+        const c = n.cloneNode(false);
+        target().appendChild(c);
+        chain.push(n);
+        open.push(c);
+        walk(n);
+        chain.pop();
+        open.pop();
+      }
+    }
+  };
+
+  startLine();
+  walk(tpl.content);
+  return lines;
+}
+
+function applyLines(code, html) {
+  const lines = htmlToLines(html);
+  code.replaceChildren(...lines);
+  code.classList.add('has-lines');
+}
+
+function highlightCodeBlocks(root) {
+  const jobs = [];
+  root.querySelectorAll('pre > code').forEach(code => {
+    jobs.push([code, shjLangOf(code), code.textContent]);
+  });
+  if (!jobs.length) return;
+
+  // 1) numbered plain lines right away (works with no CDN, no language tag)
+  for (const [code, , raw] of jobs) {
+    if (raw.includes('\n')) applyLines(code, esc(raw));
+  }
+
+  // 2) upgrade tagged blocks with colors
+  const tagged = jobs.filter(j => j[1]);
+  if (!tagged.length) return;
+
+  shjPromise ??= import(SHJ_CDN).catch(err => {
+    console.warn('speed-highlight failed to load — code blocks stay plain', err);
+    return null;
+  });
+
+  shjPromise.then(async shj => {
+    // v2.2+ exports highlightHTML(src, lang, { block }); older v2 builds export highlightText(src, lang, multiline)
+    const toHtml = shj && (typeof shj.highlightHTML === 'function'
+      ? (src, lang) => shj.highlightHTML(src, lang, { block: false })   // block:false → only the token <span>s
+      : typeof shj.highlightText === 'function'
+        ? (src, lang) => shj.highlightText(src, lang, false)
+        : null);
+    if (!toHtml) {
+      console.warn('speed-highlight: no highlightHTML/highlightText export found', shj && Object.keys(shj));
+      return;
+    }
+    for (const [code, lang, raw] of tagged) {
+      try {
+        const html = await toHtml(raw, lang);
+        if (!code.isConnected) continue;
+        applyLines(code, html);
+        code.classList.add('shj-highlighted');
+      } catch (err) {
+        console.warn(`speed-highlight: language "${lang}" failed`, err);
+      }
+    }
+  });
+}
+
+/* =========================================================
    POST-RENDER SUGAR
    ========================================================= */
 function enhance(root) {
   root.querySelectorAll('pre').forEach(pre => {
-    if (pre.querySelector('.katex')) return;
+    if (pre.closest('.code-wrap')) return;
+
+    const codeEl = pre.querySelector(':scope > code');
+    if (codeEl) codeEl.textContent = codeEl.textContent.replace(/\n$/, ''); // marked's trailing newline
+    const raw = (codeEl || pre).textContent;   // captured BEFORE highlighting
 
     const wrap = document.createElement('div');
     wrap.className = 'code-wrap';
-    pre.replaceWith(wrap);
-    wrap.appendChild(pre);
+
+    const bar = document.createElement('div');
+    bar.className = 'code-bar';
+
+    const langMatch = codeEl && codeEl.className.match(/(?:^|\s)language-([\w+#.-]+)/);
+    const label = document.createElement('span');
+    label.className = 'code-lang';
+    label.textContent = langMatch ? langMatch[1] : '';
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy';
     btn.textContent = 'Copy';
     btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(pre.innerText);
-        btn.textContent = 'Copied';
-      } catch {
-        btn.textContent = 'Failed';
-      }
+      btn.textContent = (await copyText(raw)) ? 'Copied' : 'Failed';
       setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
     });
-    wrap.appendChild(btn);
+
+    bar.append(label, btn);
+    pre.replaceWith(wrap);
+    wrap.append(bar, pre);
   });
 
   root.querySelectorAll('table').forEach(table => {
@@ -605,6 +759,8 @@ function enhance(root) {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
   });
+
+  highlightCodeBlocks(root);
 }
 
 /* =========================================================
