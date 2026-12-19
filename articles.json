@@ -1,5 +1,35 @@
 [
   {
+    "slug": "tauri-android-compress",
+    "dir": "tauri-android-compress",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "Tauri + Android: APK Size Optimization",
+        "excerpt": "A complete 150 MB → 40 MB shrinking workflow for Tauri v2 Android — including the R8 ProGuard rules that fix ClassNotFoundException on RustWebView and MainActivity.getPluginManager",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "tauri-android-compress/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "Tauri + Android: بهینه‌سازی حجم APK",
+        "excerpt": "یک روند کامل برای کاهش APK از ۱۵۰ مگابایت به ۴۰ مگابایت در Tauri v2 اندروید — شامل قوانین ProGuard برای رفع خطای ClassNotFoundException روی RustWebView و MainActivity.getPluginManager",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "tauri-android-compress/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "rust",
     "dir": "rust",
     "date": "2026-12-06",
