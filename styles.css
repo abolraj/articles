@@ -691,19 +691,25 @@ a {
 /* =========================================================
   CODE — inline
   ========================================================= */
-.prose :not(pre) > code {
+.prose :not(pre)>code {
   font-family: var(--mono);
   font-size: 0.86em;
   background: var(--code-bg);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 0.1em 0.35em;
+  padding: 0.12em 0.36em;
   direction: ltr;
-  unicode-bidi: isolate;          /* keeps LTR code intact inside RTL text */
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;        /* long identifiers wrap instead of scrolling */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  /* width: max-content !important; */
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: inline-block;
+  height: 1.3rem;
+  line-height: 1.2rem;
+  position: relative;
+  top:5px;
 }
 
 /* =========================================================
