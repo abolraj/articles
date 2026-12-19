@@ -1,5 +1,185 @@
 [
   {
+    "slug": "c-0-intro",
+    "dir": "c-0-intro",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "C/0 - The Door to C — Why It Matters and How to Set Up Your Workshop",
+        "excerpt": "A beginner-friendly introduction to C — why it still powers the modern world, where every program begins with main, what the # preprocessor does, and how to set up GCC, VS Code, and make for a clean C workshop.",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "c-0-intro/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "C/0 - دروازه‌ی C — چرا مهم است و چگونه کارگاه خود را راه‌اندازی کنیم",
+        "excerpt": "آشنایی مقدماتی با C — چرا هنوز دنیای مدرن را می‌گرداند، هر برنامه از کجا با main شروع می‌شود، پیش‌پردازنده‌ی # چه می‌کند، و چگونه GCC، VS Code و make را برای یک کارگاه تمیز C راه‌اندازی کنیم.",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "c-0-intro/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "c-1-vars",
+    "dir": "c-1-vars",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "C/1 - Variables — The Art of Storing Values in C",
+        "excerpt": "A practical tour of C variables — data types, real sizes, numeric literals in binary/octal/hex, suffixes like L and F, and the famous % format specifiers for printf and scanf.",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "c-1-vars/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "C/1 - متغیرها — هنر ذخیره‌ی مقادیر در C",
+        "excerpt": "گشتی کاربردی در متغیرهای C — نوع‌های داده، اندازه‌ی واقعی‌شان، و نشانگرهای معروف % برای printf و scanf، همراه با مثال‌های روشن و تله‌های رایج.",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "c-1-vars/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "c-2-ops",
+    "dir": "c-2-ops",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "C/2 - Operators & Operands — Making Values Work",
+        "excerpt": "A careful tour of C operators — arithmetic, assignment, increment/decrement, logical, bitwise, shifts, comma, and precedence — with practical tips, tricks, and the traps that bite.",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "c-2-ops/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "C/2 - عملگرها و عملوندها — ارزش‌ها را به کار بگیر",
+        "excerpt": "گشتی دقیق در عملگرهای C — حساب، انتساب، افزایش/کاهش، منطقی، بیتی، شیفت، کاما و تقدم — همراه با نکته‌ها، ترفندها و تله‌هایی که گاز می‌گیرند.",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "c-2-ops/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "c-3-selection",
+    "dir": "c-3-selection",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "C/3 - Selection Structures — Teaching Your Program to Decide",
+        "excerpt": "A clear guide to C's decision-making tools — if, else if, else, the ternary operator ?:, the switch statement, dangling else, fall-through, multiple statements per case, and practical tricks for ordering conditions and optimizing CPU cycles.",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "c-3-selection/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "C/3 - ساختارهای انتخابی — به برنامه‌ات یاد بده تصمیم بگیرد",
+        "excerpt": "راهنمای روشن ابزارهای تصمیم‌گیری در C — if، else if، else، عملگر سه‌تایی ?:، دستور switch، مسئله‌ی else آویزان، fall-through، چند دستور داخل یک case، و ترفندهای عملی برای ترتیب شرط‌ها و بهینه‌سازی چرخه‌های CPU.",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "c-3-selection/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "c-4-repeation",
+    "dir": "c-4-repeation",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "C/4 - Iteration Structures — Teaching Your Program to Repeat",
+        "excerpt": "A practical guide to C loops — while, do-while, and for — with carefully researched tips, tricks, and pitfalls for writing loops that are correct, readable, and fast.",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "c-4-repeation/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "C/4 - ساختارهای تکرار — به برنامه‌ات یاد بده تکرار کند",
+        "excerpt": "راهنمای کاربردی حلقه‌های C — while، do-while و for — همراه با نکته‌ها، ترفندها و تله‌های دقیق برای نوشتن حلقه‌هایی درست، خوانا و سریع.",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "c-4-repeation/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "c-5-functions",
+    "dir": "c-5-functions",
+    "date": "2026-12-19",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "C/5 - Functions — Packaging Logic into Reusable Blocks",
+        "excerpt": "A clear guide to C functions — anatomy, prototypes, pass-by-value, return values, scope, static, recursion, arrays as parameters, and the tips and traps every beginner should know.",
+        "dir": "ltr",
+        "date": "2026-12-19",
+        "hero": "c-5-functions/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "C/5 - توابع — منطق را در بلوک‌های قابل استفاده‌ی مجدد بسته‌بندی کن",
+        "excerpt": "راهنمای روشن توابع C — ساختار، پیش‌نمونه‌ها، ارسال با مقدار، مقدار برگشتی، محدوده، static، بازگشت، آرایه به‌عنوان پارامتر، و نکته‌ها و تله‌هایی که هر مبتدی باید بداند.",
+        "dir": "rtl",
+        "date": "2026-12-19",
+        "hero": "c-5-functions/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "tauri-android-compress",
     "dir": "tauri-android-compress",
     "date": "2026-12-19",
