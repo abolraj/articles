@@ -669,4 +669,4 @@ You now know:
 
 > **🚀 Challenge:** Write a small calculator that reads an operator (`+`, `-`, `*`, `/`) and two numbers. Use a `switch` for the operator, guard division by zero, and put each operation in its own small function (`op_add`, `op_sub`, `op_mul`, `op_div`) so the switch body is one line per case. Use `if` to validate the input range, and use a ternary to print `"Result: ..."` or `"Error"` in a single line. Compile with `-Wall -Wextra` and make sure zero warnings appear.
 
-[In the next article](/?q=c-4-repeation), we will explore **loops** — `for`, `while`, and `do-while` — where your programs learn to repeat, iterate, and never stop until the job is done.
+[In the next article](?q=c-4-repeation), we will explore **loops** — `for`, `while`, and `do-while` — where your programs learn to repeat, iterate, and never stop until the job is done.

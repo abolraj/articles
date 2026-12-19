@@ -374,4 +374,4 @@ And you have met the traps that catch almost every beginner: **uninitialized var
 
 > **🚀 Challenge:** Write a program that declares the same number `2026` in decimal, binary, octal, and hex. Print each value with `%d`, `%o`, and `%x`. Then declare a `long` and a `float` using explicit suffixes, and print them with the right specifiers.
 
-[In the next article](/?q=c-2-ops), we will explore **operators and expressions** — where variables come alive through arithmetic, comparison, and logic.
+[In the next article](?q=c-2-ops), we will explore **operators and expressions** — where variables come alive through arithmetic, comparison, and logic.

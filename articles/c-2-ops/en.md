@@ -522,7 +522,7 @@ You now know:
 > 4. Prints `-7 / 2`, `-7 % 3`, and a corrected non-negative modulo.
 > Compile with `-Wall -Wextra -Wconversion -fsanitize=undefined` and make sure zero warnings appear.
 
-[In the next article](/?q=c-3-selection), we will explore **functions** — packaging logic into reusable, named blocks that take values in and return results out.
+[In the next article](?q=c-3-selection), we will explore **functions** — packaging logic into reusable, named blocks that take values in and return results out.
 
 ---
 

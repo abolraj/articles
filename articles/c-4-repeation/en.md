@@ -474,4 +474,4 @@ You now know:
 
 > **🚀 Challenge:** Write a program that reads integers from the user until a negative number is entered. Use a `do-while` loop for the input, count how many were positive, compute their sum, and print the average with `%.2f`. Then refactor the loop to use a `for (;;)` with a `break` — and decide which version you find clearer.
 
-[In the next article](/?q=c-5-functions), we will explore **functions** — how to package logic into reusable, named blocks, pass values in, and return results out.
+[In the next article](?q=c-5-functions), we will explore **functions** — how to package logic into reusable, named blocks, pass values in, and return results out.

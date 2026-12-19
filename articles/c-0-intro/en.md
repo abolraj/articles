@@ -478,4 +478,4 @@ You now have:
 > 3. A `main.c` that includes both `"greet.h"` and `<stdio.h>` and calls `greet("world")`.
 > Compile with `gcc -Wall -g main.c greet.c -o app`, then run it. Try `gcc -E main.c` to see what the preprocessor produced.
 
-[Next](/?q=c-1-vars), we will explore **variables, types, and the art of storing values** — and discover why C's type system is stricter and more honest than almost any language you have used before.
+[Next](?q=c-1-vars), we will explore **variables, types, and the art of storing values** — and discover why C's type system is stricter and more honest than almost any language you have used before.
