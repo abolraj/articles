@@ -1,5 +1,65 @@
 [
   {
+    "slug": "avrdude",
+    "dir": "avrdude",
+    "date": "2026-12-20",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "The Complete avrdude Guide for Programming AVR Chips",
+        "excerpt": "avrdude AVR",
+        "dir": "ltr",
+        "date": "2026-12-20",
+        "hero": "avrdude/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "راهنمای کامل avrdude برای پروگرمری تراشه‌های AVR",
+        "excerpt": "avrdude AVR",
+        "dir": "rtl",
+        "date": "2026-12-20",
+        "hero": "avrdude/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
+    "slug": "arduino-isp-avr",
+    "dir": "arduino-isp-avr",
+    "date": "2026-12-20",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "Using an Arduino as an ISP Programmer for AVR Chips",
+        "excerpt": "Arduino ISP AVR",
+        "dir": "ltr",
+        "date": "2026-12-20",
+        "hero": "arduino-isp-avr/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "استفاده از آردوینو به‌عنوان پروگرمر ISP برای تراشه‌های AVR",
+        "excerpt": "آردوینو ISP AVR",
+        "dir": "rtl",
+        "date": "2026-12-20",
+        "hero": "arduino-isp-avr/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "c-0-intro",
     "dir": "c-0-intro",
     "date": "2026-12-19",
