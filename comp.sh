@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Convert every .png file under a directory to .webp, keeping the directory structure.
+# Convert every .png, .jpg and .jpeg file under a directory to .webp,
+# keeping the directory structure.
 # Usage:
 #   ./comp.sh [directory] [quality]
 # Examples:
@@ -40,7 +41,7 @@ while IFS= read -r -d '' file; do
         ((failed += 1))
         printf 'Failed: %s\n' "$file" >&2
     fi
-done < <(find "$INPUT_DIR" -type f -name '*.png' -print0)
+done < <(find "$INPUT_DIR" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -print0)
 
 printf '\nFinished. Converted: %d | Failed: %d\n' "$converted" "$failed"
 
