@@ -1,5 +1,35 @@
 [
   {
+    "slug": "cpu-clocks",
+    "dir": "cpu-clocks",
+    "date": "2026-12-21",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "💓 The Heartbeat of Silicon: CPU Clocks Explained with the ATmega",
+        "excerpt": "Why does a microcontroller need a clock? A friendly tour of flip-flops, clock cycles, timing and real ATmega328P settings, from fuses and prescalers to timers.",
+        "dir": "ltr",
+        "date": "2026-12-21",
+        "hero": "cpu-clocks/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "💓 ضربان قلب سیلیکون: کلاک پردازنده به زبان ساده با ATmega",
+        "excerpt": "چرا میکروکنترلر به کلاک نیاز دارد؟ گشتی دوستانه در فلیپ‌فلاپ‌ها، سیکل کلاک، زمان‌بندی و تنظیمات واقعی ATmega328P، از فیوز و پرِاسکیلر تا تایمر.",
+        "dir": "rtl",
+        "date": "2026-12-21",
+        "hero": "cpu-clocks/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "atmega8-arch",
     "dir": "atmega8-arch",
     "date": "2026-12-21",
