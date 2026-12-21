@@ -1,5 +1,35 @@
 [
   {
+    "slug": "atmega8-arch",
+    "dir": "atmega8-arch",
+    "date": "2026-12-21",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "ATmega8 Architecture: A Complete Guide to Memory, Fuses, Reset, and Pins",
+        "excerpt": "Flash, EEPROM, fuses (LFUSE/HFUSE), RESET, and PDIP-28 pins — explained with correct ATmega8 values, verified AVRDUDE commands, and a transparent architecture SVG.",
+        "dir": "ltr",
+        "date": "2026-12-21",
+        "hero": "atmega8-arch/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "معماری ATmega8: راهنمای کامل حافظه، فیوزها، RESET و پین‌ها",
+        "excerpt": "Flash، EEPROM، فیوزها (LFUSE/HFUSE)، RESET و پین‌های PDIP-28 — همراه با مقادیر صحیح ATmega8، دستورات تأییدشده AVRDUDE و یک SVG شفاف از معماری.",
+        "dir": "rtl",
+        "date": "2026-12-21",
+        "hero": "atmega8-arch/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "avrdude",
     "dir": "avrdude",
     "date": "2026-12-20",
