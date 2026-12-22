@@ -1,5 +1,25 @@
 [
   {
+    "slug": "avr-gcc",
+    "dir": "avr-gcc",
+    "date": "2026-12-22",
+    "defaultLang": "en",
+    "langs": [
+      "en"
+    ],
+    "meta": {
+      "en": {
+        "title": "Working with the ATmega8: Pins, Arduino IDE and AVR C (avr-gcc)",
+        "excerpt": "ATmega8 Arduino AVR C",
+        "dir": "ltr",
+        "date": "2026-12-22",
+        "hero": "avr-gcc/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "cpu-clocks",
     "dir": "cpu-clocks",
     "date": "2026-12-21",
