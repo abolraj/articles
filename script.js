@@ -51,6 +51,15 @@ const PHOTO_SVG = `<svg class="thumb-icon" viewBox="0 0 24 24" fill="none"
   <path d="M20.5 16.2l-4.7-4.7-6.1 6.1"/>
 </svg>`;
 
+const ICON_SEARCH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <circle cx="11" cy="11" r="7"/>
+  <path d="m20 20-3.5-3.5"/>
+</svg>`;
+
+const ICON_CLOSE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <path d="M6 6l12 12M18 6L6 18"/>
+</svg>`;
+
 /* =========================================================
    HELPERS
    ========================================================= */
@@ -81,6 +90,23 @@ async function getArticles() {
   if (!res.ok) throw new Error(`articles.json → HTTP ${res.status}`);
   cache = await res.json();
   return cache;
+}
+
+let searchQuery = '';
+
+function filterItems(items, query) {
+  const q = (query || '').trim().toLowerCase();
+  if (!q) return items;
+  return items.filter(item => {
+    if (item.slug && item.slug.toLowerCase().includes(q)) return true;
+    for (const lang of item.langs || []) {
+      const m = item.meta && item.meta[lang];
+      if (!m) continue;
+      if ((m.title || '').toLowerCase().includes(q)) return true;
+      if ((m.excerpt || '').toLowerCase().includes(q)) return true;
+    }
+    return false;
+  });
 }
 
 function setMeta(name, content) {
@@ -272,7 +298,7 @@ function setView(v) {
   if (v !== 'grid' && v !== 'list') return;
   try { localStorage.setItem(VIEW_KEY, v); } catch (_) { }
   syncViewButtons();
-  if (!new URLSearchParams(location.search).get('q')) renderIndex();
+  if (!new URLSearchParams(location.search).get('q')) updateIndexList();
 }
 
 function syncViewButtons() {
@@ -300,30 +326,64 @@ window.printArticle = printArticle;
 function renderHeader(withDescription, opts = {}) {
   const showViewSwitch = !!opts.viewToggle;
   const showPrint = !!opts.printBtn;
+  const showSearch = !!opts.search;
 
   header.innerHTML = `
-    <div>
-      <a class="brand" href="./">${esc(SITE.title)}</a>
-      ${withDescription && SITE.description
-      ? `<p class="site-desc">${esc(SITE.description)}</p>` : ''}
+    <div class="head-top">
+      <div>
+        <a class="brand" href="./">${esc(SITE.title)}</a>
+        ${withDescription && SITE.description
+        ? `<p class="site-desc">${esc(SITE.description)}</p>` : ''}
+      </div>
+      <div class="head-controls">
+        ${showViewSwitch ? `
+          <div class="view-switch" role="group" aria-label="Layout">
+            <button class="view-pill" type="button" data-view="list"
+                    onclick="setView('list')">${ICON_LIST}</button>
+            <button class="view-pill" type="button" data-view="grid"
+                    onclick="setView('grid')">${ICON_GRID}</button>
+          </div>` : ''}
+        ${showPrint ? `
+          <button class="theme-btn print-btn" type="button" onclick="printArticle()"
+                  title="Print / Save as PDF" aria-label="Print / Save as PDF">${ICON_PRINT}</button>` : ''}
+        <button class="theme-btn" type="button" data-theme-btn onclick="cycleTheme()"></button>
+      </div>
     </div>
-    <div class="head-controls">
-      ${showViewSwitch ? `
-        <div class="view-switch" role="group" aria-label="Layout">
-          <button class="view-pill" type="button" data-view="list"
-                  onclick="setView('list')">${ICON_LIST}</button>
-          <button class="view-pill" type="button" data-view="grid"
-                  onclick="setView('grid')">${ICON_GRID}</button>
-        </div>` : ''}
-      ${showPrint ? `
-        <button class="theme-btn print-btn" type="button" onclick="printArticle()"
-                title="Print / Save as PDF" aria-label="Print / Save as PDF">${ICON_PRINT}</button>` : ''}
-      <button class="theme-btn" type="button" data-theme-btn onclick="cycleTheme()"></button>
-    </div>
+    ${showSearch ? `
+      <div class="head-search" dir="ltr">
+        <span class="search-icon" aria-hidden="true">${ICON_SEARCH}</span>
+        <input type="search" class="search-input" dir="auto"
+               placeholder="Search articles…" aria-label="Search articles"
+               autocomplete="off" spellcheck="false">
+        <button class="search-clear" type="button" aria-label="Clear search" hidden>${ICON_CLOSE}</button>
+      </div>` : ''}
   `;
 
   syncThemeButtons();
   if (showViewSwitch) syncViewButtons();
+
+  if (showSearch) {
+    const input = header.querySelector('.search-input');
+    const clear = header.querySelector('.search-clear');
+    if (input && clear) {
+      input.value = searchQuery;
+      clear.hidden = !searchQuery;
+
+      input.addEventListener('input', () => {
+        searchQuery = input.value;
+        clear.hidden = !searchQuery;
+        updateIndexList();
+      });
+
+      clear.addEventListener('click', () => {
+        searchQuery = '';
+        input.value = '';
+        clear.hidden = true;
+        input.focus();
+        updateIndexList();
+      });
+    }
+  }
 }
 
 /* =========================================================
@@ -352,13 +412,17 @@ function resetDir() {
    INDEX
    ========================================================= */
 async function renderIndex() {
-  renderHeader(true, { viewToggle: true });
+  renderHeader(true, { viewToggle: true, search: true });
   resetDir();
   document.title = SITE.title;
   setMeta('description', SITE.description);
 
   if (!cache) app.innerHTML = `<p class="status">Loading…</p>`;
 
+  await updateIndexList();
+}
+
+async function updateIndexList() {
   try {
     const items = await getArticles();
 
@@ -370,11 +434,18 @@ async function renderIndex() {
       return;
     }
 
+    const filtered = filterItems(items, searchQuery);
+
+    if (!filtered.length) {
+      app.innerHTML = `<p class="status">No articles match <strong>${esc(searchQuery)}</strong>.</p>`;
+      return;
+    }
+
     if (currentView() === 'grid') {
-      app.innerHTML = gridHtml(items);
+      app.innerHTML = gridHtml(filtered);
       attachThumbFallbacks();
     } else {
-      app.innerHTML = listHtml(items);
+      app.innerHTML = listHtml(filtered);
     }
   } catch (err) {
     showError(err);
