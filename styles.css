@@ -164,6 +164,12 @@ a {
   border-color: var(--muted);
 }
 
+.theme-btn svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
 /* ---------- view switch (list / grid) ---------- */
 .view-switch {
   display: inline-flex;
@@ -1099,6 +1105,7 @@ article {
   ========================================================= */
 @media print {
 
+  .head-controls,
   .theme-btn,
   .back,
   .copy,
@@ -1132,5 +1139,28 @@ article {
 
   .code-bar .copy {
     display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  img,
+  figure,
+  pre,
+  table,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .prose {
+    max-width: none !important;
   }
 }

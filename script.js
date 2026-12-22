@@ -37,6 +37,12 @@ const ICON_GRID = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   <rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/>
 </svg>`;
 
+const ICON_PRINT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M7 9V4.5h10V9"/>
+  <path d="M7 17H5.2A1.7 1.7 0 0 1 3.5 15.3v-4.1A1.7 1.7 0 0 1 5.2 9.5h13.6a1.7 1.7 0 0 1 1.7 1.7v4.1a1.7 1.7 0 0 1-1.7 1.7H17"/>
+  <rect x="7" y="14" width="10" height="6" rx="1"/>
+</svg>`;
+
 const PHOTO_SVG = `<svg class="thumb-icon" viewBox="0 0 24 24" fill="none"
   stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
   aria-hidden="true" focusable="false">
@@ -283,11 +289,17 @@ function syncViewButtons() {
 window.setView = setView;
 window.cycleTheme = cycleTheme;
 
+function printArticle() {
+  window.print();
+}
+window.printArticle = printArticle;
+
 /* =========================================================
    HEADER
    ========================================================= */
 function renderHeader(withDescription, opts = {}) {
   const showViewSwitch = !!opts.viewToggle;
+  const showPrint = !!opts.printBtn;
 
   header.innerHTML = `
     <div>
@@ -303,6 +315,9 @@ function renderHeader(withDescription, opts = {}) {
           <button class="view-pill" type="button" data-view="grid"
                   onclick="setView('grid')">${ICON_GRID}</button>
         </div>` : ''}
+      ${showPrint ? `
+        <button class="theme-btn print-btn" type="button" onclick="printArticle()"
+                title="Print / Save as PDF" aria-label="Print / Save as PDF">${ICON_PRINT}</button>` : ''}
       <button class="theme-btn" type="button" data-theme-btn onclick="cycleTheme()"></button>
     </div>
   `;
@@ -432,7 +447,7 @@ function attachThumbFallbacks() {
    ARTICLE
    ========================================================= */
 async function renderArticle(slug, requestedLang) {
-  renderHeader(false);
+  renderHeader(false, { printBtn: true });
   app.innerHTML = `<p class="status">Loading…</p>`;
 
   try {
