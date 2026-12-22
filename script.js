@@ -353,7 +353,7 @@ function renderHeader(withDescription, opts = {}) {
       <div class="head-search" dir="ltr">
         <span class="search-icon" aria-hidden="true">${ICON_SEARCH}</span>
         <input type="search" class="search-input" dir="auto"
-               placeholder="Search articles…" aria-label="Search articles"
+               aria-label="Search articles"
                autocomplete="off" spellcheck="false">
         <button class="search-clear" type="button" aria-label="Clear search" hidden>${ICON_CLOSE}</button>
       </div>` : ''}
