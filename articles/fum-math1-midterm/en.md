@@ -11,14 +11,17 @@ excerpt: Calculus Math 1
 **Legend:** 💡 idea · ✅ tip · 🪄 trick · ⚠️ trap · 📝 example
 
 ## 🗺️ Contents
-1. [Complex Numbers](#-part-1--complex-numbers)
-2. [Limits and Continuity](#-part-2--limits-and-continuity)
-3. [Derivatives and Applications](#-part-3--derivatives-and-applications)
-4. [Last-night checklist](#-last-night-checklist)
+1. [Complex Numbers](#complex-numbers)
+2. [Limits and Continuity](#limits-and-continuity)
+3. [Derivatives and Applications](#derivatives-and-applications)
+4. [Last-night checklist](#last-night-checklist)
 
 ---
 
+<a id="complex-numbers"></a>
+
 # 🔷 Part 1 · Complex Numbers
+
 
 ## 1.1 The three forms
 
@@ -212,6 +215,8 @@ Let $\dfrac{z+1}{z-1}=w=\operatorname{cis}\frac{2k\pi}{n}$. Then $z=\dfrac{w+1}{
 ($k=0$ is impossible because $w\ne1$.)
 
 ---
+
+<a id="limits-and-continuity"></a>
 
 # 🔶 Part 2 · Limits and Continuity
 
@@ -410,6 +415,8 @@ $f(-2)=-1,\ f(-1)=3,\ f(0)=1,\ f(1)=-1,\ f(2)=3$. Sign changes occur in $(-2,-1)
 📝 **Classify $\{x: 0<|x-1|\le2\}$.** It is $[-1,1)\cup(1,3]$: neither ($3$ is not interior, and the limit point $1$ is missing).
 
 ---
+
+<a id="derivatives-and-applications"></a>
 
 # 🟢 Part 3 · Derivatives and Applications
 
@@ -1275,6 +1282,8 @@ It comes from Cauchy's MVT.
 ⚠️ **Famous trap:** $\displaystyle\lim_{x\to\infty}\frac{x+\sin x}{x}=1$, but $\dfrac{f'}{g'}=1+\cos x$ has no limit. In that case the rule says **nothing**.
 
 ---
+
+<a id="last-night-checklist"></a>
 
 # 🎯 Last-night checklist
 
