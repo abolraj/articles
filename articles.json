@@ -1,5 +1,35 @@
 [
   {
+    "slug": "fum-math1-midterm",
+    "dir": "fum-math1-midterm",
+    "date": "2026-12-25",
+    "defaultLang": "en",
+    "langs": [
+      "en",
+      "fa"
+    ],
+    "meta": {
+      "en": {
+        "title": "Math 1 Midterm Cheat Sheet: Complex Numbers, Limits and Derivatives",
+        "excerpt": "Calculus Math 1",
+        "dir": "ltr",
+        "date": "2026-12-25",
+        "hero": "fum-math1-midterm/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      },
+      "fa": {
+        "title": "برگهٔ مرور میان‌ترم ریاضی ۱: اعداد مختلط، حد و مشتق",
+        "excerpt": "حسابان ۱",
+        "dir": "rtl",
+        "date": "2026-12-25",
+        "hero": "fum-math1-midterm/hero.webp",
+        "heroAlt": null,
+        "heroCaption": null
+      }
+    }
+  },
+  {
     "slug": "avr-gcc",
     "dir": "avr-gcc",
     "date": "2026-12-22",
